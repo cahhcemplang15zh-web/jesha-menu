@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J'ESHA F&amp;D - Menu Digital &amp; Pesan Antar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            50: '#fff1f3',
+                            100: '#ffe0e6',
+                            500: '#DC2626',
+                            600: '#C8102E',
+                            700: '#9f0c24',
+                        },
+                        cream: {
+                            50: '#FFF8F0',
+                            100: '#FDF0E2',
+                            200: '#F7DFC6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .sheet-enter { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0.4; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fade-in { animation: fadeIn 0.18s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-cream-100 font-sans text-slate-900 antialiased selection:bg-crimson-100 selection:text-crimson-700">
+
+    <!-- Container Utama Mobile-First -->
+    <div class="mx-auto min-h-screen max-w-md bg-cream-50 shadow-2xl sm:max-w-lg md:max-w-xl relative pb-28">
+
+        <!-- HEADER TOKO -->
+        <header class="relative bg-gradient-to-br from-crimson-600 via-crimson-500 to-crimson-700 text-white rounded-b-3xl shadow-lg overflow-hidden">
+            <div class="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-cream-50/15 blur-2xl"></div>
+            <div class="absolute -left-10 bottom-0 h-32 w-32 rounded-full bg-amber-300/20 blur-xl"></div>
+
+            <div class="relative z-10 px-4 pt-5 pb-6">
+                <!-- Baris Atas: Status Real-Time & Info/Atur -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div id="store-status-badge" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 text-xs font-extrabold text-white shadow-sm ring-2 ring-white/30">
+                        <span class="h-2 w-2 rounded-full bg-white animate-pulse"></span>
+                        <span id="store-status-text">BUKA</span>
+                    </div>
+
+                    <button type="button" onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/30 hover:bg-slate-950/45 backdrop-blur-sm px-3 py-1.5 text-xs font-semibold text-white transition active:scale-95">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Info &amp; Atur</span>
+                    </button>
+                </div>
+
+                <!-- Identitas J'ESHA F&D -->
+                <div class="flex items-start gap-3.5">
+                    <div class="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-cream-50 text-crimson-700 shadow-lg ring-4 ring-white/25 font-black leading-none select-none">
+                        <span class="text-[11px] tracking-tighter">J'ESHA</span>
+                        <span class="text-sm mt-0.5 text-slate-900">F&amp;D</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-xl font-black tracking-tight leading-tight">J'ESHA F&amp;D</h1>
+                            <span class="rounded-full bg-cream-50 text-crimson-700 px-2.5 py-0.5 text-[11px] font-extrabold shadow-xs">
+                                Mulai 5K Aja!
+                            </span>
+                        </div>
+                        <p class="text-xs text-crimson-50 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <span><i class="fa-regular fa-clock mr-1"></i><span id="header-hours-label">09.00 - 20.00 WIB</span></span>
+                            <span><i class="fa-brands fa-whatsapp mr-1"></i>Toko: 0831-6133-3642</span>
+                        </p>
+                        <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                            <span class="inline-flex items-center gap-1 rounded-md bg-black/20 px-2 py-0.5 font-medium backdrop-blur-xs">
+                                <i class="fa-brands fa-instagram"></i> @jesha.foodanddrink
+                            </span>
+                            <span class="inline-flex items-center gap-1 rounded-md bg-black/20 px-2 py-0.5 font-medium backdrop-blur-xs">
+                                <i class="fa-brands fa-tiktok"></i> @jesha.foodanddrink1
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BANNER TOKO TUTUP -->
+        <div id="closed-banner" class="hidden mx-4 mt-4 rounded-2xl border border-crimson-200 bg-crimson-50 p-3.5 flex items-start gap-3 shadow-sm">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-crimson-100 text-crimson-700">
+                <i class="fa-solid fa-moon text-sm"></i>
+            </div>
+            <div class="flex-1 text-xs">
+                <p class="font-extrabold text-crimson-700">Toko Sedang Tutup</p>
+                <p class="text-slate-700 mt-0.5 leading-relaxed">
+                    Jam buka <span id="banner-hours-text" class="font-bold text-crimson-700">09.00 - 20.00 WIB</span>. Anda tetap bisa memilih menu &amp; mengirim <strong>Pre-Order</strong> ke bot WhatsApp.
+                </p>
+            </div>
+        </div>
+
+        <!-- PENCARIAN & KATEGORI STICKY -->
+        <div class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md pt-3 pb-2 border-b border-cream-200">
+            <div class="px-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input
+                        id="search-input"
+                        type="text"
+                        placeholder="Cari cireng, pisang, tahu, sosis, es teh, kopi..."
+                        class="w-full rounded-2xl border border-cream-200 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs focus:border-crimson-600 focus:outline-none focus:ring-2 focus:ring-crimson-600/20 transition"
+                    >
+                    <button id="clear-search-btn" type="button" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-crimson-600">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="category-bar" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar px-4 pb-1">
+                <!-- Kategori di-render JS -->
+            </div>
+        </div>
+
+        <!-- BARIS INFO JUMLAH & TES STATUS -->
+        <div class="px-4 mt-3 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+            <span id="menu-count-label" class="font-semibold">Menampilkan semua menu</span>
+            <button type="button" onclick="cycleSimulationMode()" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-cream-200 px-3 py-1 font-bold text-slate-800 hover:border-crimson-600 hover:text-crimson-600 shadow-xs transition active:scale-95">
+                <i class="fa-solid fa-flask text-crimson-600"></i>
+                <span id="sim-btn-label">Tes Status: Auto</span>
+            </button>
+        </div>
+
+        <!-- DAFTAR MENU -->
+        <main id="menu-list" class="px-4 mt-3 space-y-3">
+            <!-- Kartu menu di-render JS -->
+        </main>
+
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="hidden px-6 py-14 text-center">
+            <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-crimson-50 text-3xl">
+                🍽️
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">Menu tidak ditemukan</h3>
+            <p class="text-xs text-slate-500 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
+            <button type="button" onclick="resetFilters()" class="mt-4 rounded-xl bg-crimson-600 px-4 py-2 text-xs font-bold text-white hover:bg-crimson-700 transition">
+                Lihat Semua Menu
+            </button>
+        </div>
+
+        <!-- FLOATING BOTTOM CART BAR -->
+        <div id="floating-cart-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[calc(28rem-2rem)] sm:max-w-[calc(32rem-2rem)] md:max-w-[calc(36rem-2rem)]">
+            <button type="button" onclick="openCartModal()" class="w-full flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-crimson-600 to-crimson-700 px-4 py-3 text-white shadow-xl shadow-crimson-700/30 hover:brightness-105 active:scale-[0.99] transition">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="cart-bar-count" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 font-black text-sm">0</div>
+                    <div class="text-left min-w-0">
+                        <p class="text-[11px] text-crimson-50 leading-none">Total Pesanan</p>
+                        <p id="cart-bar-total" class="text-base font-black leading-tight mt-0.5 truncate">Rp 0</p>
+                    </div>
+                </div>
+                <div class="inline-flex items-center gap-1.5 rounded-xl bg-cream-50 px-3 py-2 text-xs font-extrabold text-crimson-700 shadow-xs shrink-0">
+                    <span>Keranjang</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL PILIHAN VARIAN / TOPPING / RASA -->
+    <div id="option-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/55 backdrop-blur-xs fade-in" onclick="handleBackdropClick(event, 'option-modal')">
+        <div class="sheet-enter w-full max-w-md sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex items-start justify-between gap-3 border-b border-cream-200 bg-cream-50 px-5 py-4 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="opt-emoji" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-crimson-100 text-2xl">🍢</div>
+                    <div class="min-w-0">
+                        <span id="opt-category" class="text-[10px] font-extrabold uppercase tracking-wider text-crimson-600">Kategori</span>
+                        <h2 id="opt-title" class="text-base font-black text-slate-900 truncate">Nama Menu</h2>
+                        <p id="opt-desc" class="text-[11px] text-slate-600 line-clamp-2">Deskripsi</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeOptionModal()" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white border border-cream-200 text-slate-600 hover:text-crimson-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="opt-body" class="overflow-y-auto px-5 py-4 space-y-5 flex-1 text-xs">
+                <!-- Di-render JS -->
+            </div>
+
+            <div class="border-t border-cream-200 bg-white px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center rounded-xl border border-cream-200 bg-cream-50 p-1">
+                    <button type="button" onclick="changeOptionQty(-1)" class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-slate-800 shadow-2xs active:scale-90">
+                        <i class="fa-solid fa-minus text-xs"></i>
+                    </button>
+                    <span id="opt-qty" class="w-8 text-center text-sm font-black text-slate-900">1</span>
+                    <button type="button" onclick="changeOptionQty(1)" class="flex h-8 w-8 items-center justify-center rounded-lg bg-crimson-600 text-white shadow-2xs active:scale-90">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+                </div>
+                <button type="button" onclick="confirmOptionAdd()" class="flex-1 rounded-2xl bg-crimson-600 hover:bg-crimson-700 py-3 px-4 text-sm font-extrabold text-white shadow-lg shadow-crimson-600/25 transition active:scale-[0.99]">
+                    Tambah • <span id="opt-total-price">Rp 0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KERANJANG & CHECKOUT -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/55 backdrop-blur-xs fade-in" onclick="handleBackdropClick(event, 'cart-modal')">
+        <div class="sheet-enter w-full max-w-md sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between border-b border-cream-200 bg-cream-50 px-5 py-4 shrink-0">
+                <div>
+                    <h2 class="text-base font-black text-slate-900">Keranjang &amp; Checkout</h2>
+                    <p class="text-[11px] text-slate-600">Kirim pesanan langsung ke bot WhatsApp J'ESHA F&amp;D</p>
+                </div>
+                <button type="button" onclick="closeCartModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-cream-200 text-slate-600 hover:text-crimson-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto px-5 py-4 space-y-5 flex-1 text-xs">
+                <!-- Peringatan Pre-Order saat Tutup -->
+                <div id="cart-closed-warning" class="hidden rounded-2xl border border-crimson-200 bg-crimson-50 p-3 flex items-start gap-2.5 text-crimson-700">
+                    <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+                    <div>
+                        <span class="font-extrabold">Toko sedang tutup (09.00 - 20.00 WIB).</span> Pesanan tetap bisa dikirim sebagai <strong>Pre-Order</strong>.
+                    </div>
+                </div>
+
+                <!-- Item Keranjang -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daftar Item</h3>
+                        <button type="button" onclick="clearCart()" class="text-[11px] font-bold text-crimson-600 hover:underline">Kosongkan</button>
+                    </div>
+                    <div id="cart-items-container" class="space-y-2"></div>
+                </div>
+
+                <!-- Layanan -->
+                <div>
+                    <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Metode Layanan</h3>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="service-delivery" onclick="setServiceType('delivery')" class="flex items-center justify-center gap-2 rounded-xl border-2 border-crimson-600 bg-crimson-50 px-3 py-2.5 font-bold text-crimson-700 transition">
+                            <i class="fa-solid fa-motorcycle"></i>
+                            <span>Antar (Rp 5rb)</span>
+                        </button>
+                        <button type="button" id="service-pickup" onclick="setServiceType('pickup')" class="flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-bold text-slate-600 transition">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Ambil di Tempat</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Metode Pembayaran -->
+                <div>
+                    <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Metode Pembayaran</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-pay="Cash" onclick="setPaymentMethod('Cash')" class="pay-btn rounded-xl border-2 border-crimson-600 bg-crimson-50 py-2 font-extrabold text-crimson-700 transition">
+                            Cash
+                        </button>
+                        <button type="button" data-pay="QRIS" onclick="setPaymentMethod('QRIS')" class="pay-btn rounded-xl border-2 border-slate-200 bg-white py-2 font-bold text-slate-600 transition">
+                            QRIS
+                        </button>
+                        <button type="button" data-pay="Transfer" onclick="setPaymentMethod('Transfer')" class="pay-btn rounded-xl border-2 border-slate-200 bg-white py-2 font-bold text-slate-600 transition">
+                            Transfer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Pemesan -->
+                <div class="space-y-3">
+                    <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Data Pemesan</h3>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nama Pemesan <span class="text-crimson-600">*</span></label>
+                        <input id="customer-name" type="text" placeholder="Contoh: Rina" class="w-full rounded-xl border border-slate-200 bg-cream-50 px-3.5 py-2.5 text-sm focus:border-crimson-600 focus:bg-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label id="address-label" class="block font-bold text-slate-700 mb-1">Alamat Antar / Patokan <span class="text-crimson-600">*</span></label>
+                        <textarea id="customer-address" rows="2" placeholder="Contoh: Jl. Melati No. 8, depan warung" class="w-full rounded-xl border border-slate-200 bg-cream-50 px-3.5 py-2.5 text-sm focus:border-crimson-600 focus:bg-white focus:outline-none resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+                        <input id="customer-note" type="text" placeholder="Contoh: Es sedikit, sambal pisah..." class="w-full rounded-xl border border-slate-200 bg-cream-50 px-3.5 py-2.5 text-sm focus:border-crimson-600 focus:bg-white focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Ringkasan Harga -->
+                <div class="rounded-2xl bg-cream-50 border border-cream-200 p-3.5 space-y-2">
+                    <div class="flex justify-between text-slate-600">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal" class="font-bold text-slate-900">Rp 0</span>
+                    </div>
+                    <div id="summary-delivery-row" class="flex justify-between text-slate-600">
+                        <span>Ongkos Kirim</span>
+                        <span id="summary-delivery" class="font-bold text-slate-900">Rp 5.000</span>
+                    </div>
+                    <div class="border-t border-dashed border-slate-300 pt-2 flex justify-between items-center">
+                        <span class="text-sm font-extrabold text-slate-900">Total Bayar</span>
+                        <span id="summary-total" class="text-base font-black text-crimson-600">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Aksi Checkout -->
+            <div class="border-t border-cream-200 bg-white px-5 py-3.5 space-y-2 shrink-0">
+                <button id="whatsapp-order-btn" type="button" onclick="sendOrderToWhatsApp()" class="w-full flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition active:scale-[0.99]">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span id="whatsapp-btn-text">Kirim Pesanan ke WhatsApp</span>
+                </button>
+                <button type="button" onclick="copyReceipt()" class="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-cream-50 hover:bg-cream-100 py-2.5 text-xs font-extrabold text-slate-800 transition active:scale-[0.99]">
+                    <i class="fa-regular fa-copy text-crimson-600"></i>
+                    <span>Salin Struk</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INFO & ATUR TOKO -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-xs p-4 fade-in" onclick="handleBackdropClick(event, 'settings-modal')">
+        <div class="w-full max-w-sm rounded-3xl bg-white shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between bg-crimson-600 px-5 py-4 text-white">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-store"></i>
+                    <h2 class="text-sm font-extrabold">Info &amp; Atur J'ESHA F&amp;D</h2>
+                </div>
+                <button type="button" onclick="closeSettingsModal()" class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-3.5 text-xs">
+                <div class="rounded-2xl bg-cream-50 border border-cream-200 p-3 space-y-1 text-slate-700">
+                    <p class="font-extrabold text-slate-900">Kontak Resmi Toko</p>
+                    <p>WA Toko: <strong>0831-6133-3642</strong></p>
+                    <p>IG: <strong>@jesha.foodanddrink</strong></p>
+                    <p>TikTok: <strong>@jesha.foodanddrink1</strong></p>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Nomor WA Tujuan (Bot)</label>
+                    <input id="setting-wa" type="tel" value="6285139549086" class="w-full rounded-xl border border-slate-200 bg-cream-50 px-3 py-2 text-sm font-semibold focus:border-crimson-600 focus:bg-white focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Jam Buka (WIB)</label>
+                        <input id="setting-open" type="time" value="09:00" class="w-full rounded-xl border border-slate-200 bg-cream-50 px-3 py-2 text-sm focus:border-crimson-600 focus:bg-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Jam Tutup (WIB)</label>
+                        <input id="setting-close" type="time" value="20:00" class="w-full rounded-xl border border-slate-200 bg-cream-50 px-3 py-2 text-sm focus:border-crimson-600 focus:bg-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5">Mode Status Toko</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="sim-auto" onclick="setSimulationMode('auto')" class="rounded-xl border border-crimson-600 bg-crimson-50 py-2 font-extrabold text-crimson-700">Auto</button>
+                        <button type="button" id="sim-open" onclick="setSimulationMode('open')" class="rounded-xl border border-slate-200 bg-white py-2 font-bold text-slate-600">Paksa Buka</button>
+                        <button type="button" id="sim-closed" onclick="setSimulationMode('closed')" class="rounded-xl border border-slate-200 bg-white py-2 font-bold text-slate-600">Paksa Tutup</button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="saveSettings()" class="w-full rounded-xl bg-crimson-600 hover:bg-crimson-700 py-2.5 text-sm font-extrabold text-white shadow-sm transition">
+                    Simpan Pengaturan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] max-w-xs rounded-2xl bg-slate-900/95 px-4 py-2.5 text-xs font-bold text-white shadow-xl flex items-center gap-2">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Notifikasi</span>
+    </div>
+
+    <script>
+        // ===========================
+        // KONFIGURASI & KATEGORI
+        // ===========================
+        const CATEGORIES = [
+            'Semua',
+            'Aneka Cireng',
+            'Aneka Pisang',
+            'Aneka Ubi',
+            'Aneka Tahu',
+            'Aneka Sosis',
+            'Sachet Series',
+            'Teh Series',
+            'Soda Series',
+            'Cincau Series',
+            'Jeruk Series',
+            'Hangat / Panas'
+        ];
+
+        const DELIVERY_FEE = 5000;
+        const TOPPING_OPTIONS = [
+            { id: 'none', label: 'Tanpa Topping', price: 0 },
+            { id: 'top-2k', label: '+Topping (2K)', price: 2000 },
+            { id: 'top-3k', label: '+Topping (3K)', price: 3000 }
+        ];
+        const FLAVOR_OPTIONS = ['Balado', 'Saos'];
+
+        // Seluruh menu J'ESHA F&D (100% lengkap tanpa pemotongan)
+        const MENU_ITEMS = [
+            // Aneka Cireng
+            { id: 'cir-1', category: 'Aneka Cireng', name: 'Cireng ayam suwir', desc: 'Cireng gurih isi ayam suwir bumbu.', price: 5000, emoji: '🥟', bg: 'from-crimson-100 to-cream-200' },
+            { id: 'cir-2', category: 'Aneka Cireng', name: 'Cireng keju', desc: 'Cireng renyah di luar dengan isian keju.', price: 5000, emoji: '🧀', bg: 'from-amber-100 to-cream-200' },
+            { id: 'cir-3', category: 'Aneka Cireng', name: 'Mix cireng', desc: 'Kombinasi cireng pilihan dalam satu porsi.', price: 7000, emoji: '🍢', bg: 'from-rose-100 to-amber-100' },
+            { id: 'cir-4', category: 'Aneka Cireng', name: 'C. Ayam suwir kuah creamy', desc: 'Cireng ayam suwir disiram kuah creamy gurih.', price: 10000, emoji: '🍲', bg: 'from-orange-100 to-cream-200' },
+            { id: 'cir-5', category: 'Aneka Cireng', name: 'C. keju kuah creamy', desc: 'Cireng keju dengan kuah creamy hangat.', price: 10000, emoji: '🥣', bg: 'from-yellow-100 to-rose-100' },
+            { id: 'cir-6', category: 'Aneka Cireng', name: 'Mix cireng kuah creamy', desc: 'Mix cireng lengkap dengan kuah creamy.', price: 12000, emoji: '🫕', bg: 'from-crimson-100 to-amber-100' },
+
+            // Aneka Pisang
+            {
+                id: 'pis-1', category: 'Aneka Pisang', name: 'Pisang kembung original',
+                desc: 'Pisang kembung renyah original. Bisa +Topping 2K/3K.',
+                variants: [
+                    { label: 'Porsi 5K', price: 5000 },
+                    { label: 'Porsi 10K', price: 10000 }
+                ],
+                allowTopping: true, emoji: '🍌', bg: 'from-amber-100 to-yellow-200'
+            },
+            {
+                id: 'pis-2', category: 'Aneka Pisang', name: 'Pisang coklat original',
+                desc: 'Pisang coklat original manis legit. Bisa +Topping 2K/3K.',
+                price: 10000, allowTopping: true, emoji: '🍫', bg: 'from-orange-100 to-amber-200'
+            },
+            {
+                id: 'pis-3', category: 'Aneka Pisang', name: 'Pisang keju roll original',
+                desc: 'Pisang keju roll original. Bisa +Topping 2K/3K.',
+                variants: [
+                    { label: 'Varian 7K', price: 7000 },
+                    { label: 'Varian 8K', price: 8000 }
+                ],
+                allowTopping: true, emoji: '🥐', bg: 'from-yellow-100 to-cream-200'
+            },
+
+            // Aneka Ubi
+            {
+                id: 'ubi-1', category: 'Aneka Ubi', name: 'Lumpia ubi coklat',
+                desc: 'Lumpia ubi isi coklat. Bisa +Topping 2K/3K.',
+                price: 10000, allowTopping: true, emoji: '🍠', bg: 'from-rose-100 to-amber-100'
+            },
+            {
+                id: 'ubi-2', category: 'Aneka Ubi', name: 'Lumpia ubi keju',
+                desc: 'Lumpia ubi isi keju. Bisa +Topping 2K/3K.',
+                price: 10000, allowTopping: true, emoji: '🧀', bg: 'from-amber-100 to-cream-200'
+            },
+
+            // Aneka Tahu
+            {
+                id: 'tah-1', category: 'Aneka Tahu', name: 'Tahu crispy',
+                desc: 'Tahu crispy renyah tahan lama.',
+                variants: [
+                    { label: 'Porsi 5K', price: 5000 },
+                    { label: 'Porsi 10K', price: 10000 }
+                ],
+                emoji: '🟨', bg: 'from-yellow-100 to-amber-200'
+            },
+            {
+                id: 'tah-2', category: 'Aneka Tahu', name: 'Tahu kocek',
+                desc: 'Tahu kocek gurih pedas nikmat.',
+                variants: [
+                    { label: 'Porsi 7K', price: 7000 },
+                    { label: 'Porsi 12K', price: 12000 }
+                ],
+                emoji: '🍱', bg: 'from-crimson-100 to-cream-200'
+            },
+            {
+                id: 'tah-3', category: 'Aneka Tahu', name: 'Tahu walik original',
+                desc: 'Tahu walik original gurih.',
+                variants: [
+                    { label: 'Porsi 7K', price: 7000 },
+                    { label: 'Porsi 10K', price: 10000 }
+                ],
+                emoji: '🥟', bg: 'from-orange-100 to-cream-200'
+            },
+            {
+                id: 'tah-4', category: 'Aneka Tahu', name: 'Tahu walik keju',
+                desc: 'Tahu walik dengan isian keju.',
+                variants: [
+                    { label: 'Porsi 7K', price: 7000 },
+                    { label: 'Porsi 10K', price: 10000 }
+                ],
+                emoji: '🧀', bg: 'from-amber-100 to-rose-100'
+            },
+
+            // Aneka Sosis
+            {
+                id: 'sos-1', category: 'Aneka Sosis', name: 'Sosis mix',
+                desc: 'Sosis mix goreng aneka pilihan.',
+                variants: [
+                    { label: 'Porsi 5K', price: 5000 },
+                    { label: 'Porsi 7K', price: 7000 },
+                    { label: 'Porsi 10K', price: 10000 }
+                ],
+                emoji: '🌭', bg: 'from-crimson-100 to-amber-100'
+            },
+            {
+                id: 'sos-2', category: 'Aneka Sosis', name: 'Kentang goreng',
+                desc: 'Kentang goreng renyah. Pilihan Balado / Saos.',
+                variants: [
+                    { label: 'Porsi 5K', price: 5000 },
+                    { label: 'Porsi 10K', price: 10000 }
+                ],
+                flavors: FLAVOR_OPTIONS, emoji: '🍟', bg: 'from-yellow-100 to-orange-100'
+            },
+            { id: 'sos-3', category: 'Aneka Sosis', name: 'Chikuwa crumble', desc: 'Chikuwa balut crumble renyah.', price: 10000, emoji: '🍢', bg: 'from-orange-100 to-cream-200' },
+            { id: 'sos-4', category: 'Aneka Sosis', name: 'Mix platter', desc: 'Sosis, kentang, tahu walik, nugget.', price: 10000, emoji: '🍽️', bg: 'from-rose-100 to-amber-200' },
+
+            // Sachet Series
+            { id: 'sac-1', category: 'Sachet Series', name: 'Good Day Cappucino', desc: 'Minuman sachet Good Day Cappucino.', price: 5000, emoji: '☕', bg: 'from-amber-100 to-cream-200' },
+            { id: 'sac-2', category: 'Sachet Series', name: 'Good Day Butterscotch', desc: 'Minuman sachet Good Day Butterscotch.', price: 5000, emoji: '🥤', bg: 'from-yellow-100 to-amber-100' },
+            { id: 'sac-3', category: 'Sachet Series', name: 'Beng Beng Drink', desc: 'Minuman cokelat Beng Beng Drink.', price: 5000, emoji: '🍫', bg: 'from-crimson-100 to-cream-200' },
+            { id: 'sac-4', category: 'Sachet Series', name: 'Chocolatos Coklat', desc: 'Minuman Chocolatos Coklat.', price: 5000, emoji: '🧋', bg: 'from-orange-100 to-amber-100' },
+            { id: 'sac-5', category: 'Sachet Series', name: 'Chocolatos Matcha', desc: 'Minuman Chocolatos Matcha.', price: 5000, emoji: '🍵', bg: 'from-emerald-100 to-cream-200' },
+
+            // Teh Series
+            { id: 'teh-1', category: 'Teh Series', name: 'Es Teh', desc: 'Es teh manis segar.', price: 4000, emoji: '🧊', bg: 'from-amber-100 to-cream-200' },
+            { id: 'teh-2', category: 'Teh Series', name: 'Lemon Tea', desc: 'Teh segar dengan perasan lemon.', price: 5000, emoji: '🍋', bg: 'from-yellow-100 to-cream-200' },
+            { id: 'teh-3', category: 'Teh Series', name: 'Lecy Tea', desc: 'Teh manis aroma leci.', price: 5000, emoji: '🥂', bg: 'from-rose-100 to-cream-200' },
+            { id: 'teh-4', category: 'Teh Series', name: 'Es Teh Hijau', desc: 'Es teh hijau dingin menyegarkan.', price: 4000, emoji: '🍃', bg: 'from-emerald-100 to-cream-200' },
+
+            // Soda Series
+            { id: 'sod-1', category: 'Soda Series', name: 'Lemon Squash', desc: 'Minuman soda lemon segar.', price: 7000, emoji: '🍋', bg: 'from-yellow-100 to-lime-100' },
+            { id: 'sod-2', category: 'Soda Series', name: 'Soda Gembira', desc: 'Soda susu manis dingin.', price: 8000, emoji: '🥤', bg: 'from-crimson-100 to-cream-200' },
+            { id: 'sod-3', category: 'Soda Series', name: 'Joshua', desc: 'Minuman soda segar khas.', price: 5000, emoji: '🫧', bg: 'from-orange-100 to-yellow-100' },
+            { id: 'sod-4', category: 'Soda Series', name: 'Kuku Bima Susu', desc: 'Kuku Bima dipadukan susu dingin.', price: 5000, emoji: '🥛', bg: 'from-sky-100 to-cream-200' },
+
+            // Cincau Series
+            { id: 'cin-1', category: 'Cincau Series', name: 'Coklat Cincau', desc: 'Coklat dingin dengan cincau kenyal.', price: 5000, emoji: '🖤', bg: 'from-stone-200 to-cream-200' },
+            { id: 'cin-2', category: 'Cincau Series', name: 'Cappucino Cincau', desc: 'Kopi cappucino dingin + cincau.', price: 5000, emoji: '☕', bg: 'from-amber-100 to-stone-200' },
+            { id: 'cin-3', category: 'Cincau Series', name: 'Bichoco Cincau', desc: 'Bichoco manis segar dengan cincau.', price: 5000, emoji: '🧋', bg: 'from-rose-100 to-cream-200' },
+
+            // Jeruk Series
+            { id: 'jer-1', category: 'Jeruk Series', name: 'Es Jeruk', desc: 'Es jeruk segar pelepas dahaga.', price: 6000, emoji: '🍊', bg: 'from-orange-100 to-amber-200' },
+            { id: 'jer-2', category: 'Jeruk Series', name: 'Marimas Jeruk Peras', desc: 'Marimas rasa jeruk peras.', price: 3000, emoji: '🍋', bg: 'from-amber-100 to-cream-200' },
+            { id: 'jer-3', category: 'Jeruk Series', name: 'Marimas Jeruk Nipis', desc: 'Marimas rasa jeruk nipis segar.', price: 3000, emoji: '🟢', bg: 'from-lime-100 to-cream-200' },
+
+            // Hangat / Panas
+            { id: 'han-1', category: 'Hangat / Panas', name: 'ABC Plus', desc: 'Kopi ABC Plus hangat.', price: 4000, emoji: '☕', bg: 'from-cream-200 to-amber-100' },
+            { id: 'han-2', category: 'Hangat / Panas', name: 'ABC Susu', desc: 'Kopi ABC Susu hangat.', price: 4000, emoji: '🥛', bg: 'from-cream-200 to-orange-100' },
+            { id: 'han-3', category: 'Hangat / Panas', name: 'Kapal Api', desc: 'Kopi hitam Kapal Api hangat.', price: 4000, emoji: '♨️', bg: 'from-stone-200 to-cream-200' },
+            { id: 'han-4', category: 'Hangat / Panas', name: 'Wedang Jahe', desc: 'Wedang jahe hangat menenangkan.', price: 4000, emoji: '🫚', bg: 'from-amber-100 to-orange-100' },
+            { id: 'han-5', category: 'Hangat / Panas', name: 'Susu Jahe', desc: 'Perpaduan susu & jahe hangat.', price: 4000, emoji: '🍵', bg: 'from-cream-200 to-rose-100' },
+            { id: 'han-6', category: 'Hangat / Panas', name: 'Jeruk Hangat', desc: 'Jeruk hangat segar.', price: 5000, emoji: '🍊', bg: 'from-orange-100 to-cream-200' },
+            { id: 'han-7', category: 'Hangat / Panas', name: 'Jeruk Nipis Hangat', desc: 'Jeruk nipis hangat.', price: 5000, emoji: '🍋', bg: 'from-lime-100 to-cream-200' },
+            { id: 'han-8', category: 'Hangat / Panas', name: 'Beng Beng', desc: 'Minuman hangat rasa Beng Beng.', price: 5000, emoji: '🍫', bg: 'from-crimson-100 to-cream-200' },
+            { id: 'han-9', category: 'Hangat / Panas', name: 'Good Day Coklat', desc: 'Good Day Coklat hangat.', price: 5000, emoji: '☕', bg: 'from-amber-100 to-cream-200' },
+            { id: 'han-10', category: 'Hangat / Panas', name: 'Good Day Matcha', desc: 'Good Day Matcha hangat.', price: 5000, emoji: '🍵', bg: 'from-emerald-100 to-cream-200' },
+            { id: 'han-11', category: 'Hangat / Panas', name: 'Good Day Cappucino', desc: 'Good Day Cappucino hangat.', price: 5000, emoji: '☕', bg: 'from-orange-100 to-cream-200' },
+            { id: 'han-12', category: 'Hangat / Panas', name: 'Good Day Butterscotch', desc: 'Good Day Butterscotch hangat.', price: 5000, emoji: '🥤', bg: 'from-yellow-100 to-cream-200' }
+        ];
+
+        // State Aplikasi
+        const state = {
+            selectedCategory: 'Semua',
+            searchQuery: '',
+            cart: [],
+            serviceType: 'delivery',
+            paymentMethod: 'Cash',
+            waTarget: '6285139549086',
+            openTime: '09:00',
+            closeTime: '20:00',
+            simulationMode: 'auto'
+        };
+
+        // State Modal Opsi
+        let optionDraft = {
+            item: null,
+            variantIndex: 0,
+            toppingId: 'none',
+            flavor: 'Balado',
+            qty: 1
+        };
+
+        // ===========================
+        // UTILITAS
+        // ===========================
+        function formatRupiah(amount) {
+            return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+        }
+
+        function hasOptions(item) {
+            return Boolean(item.variants || item.allowTopping || item.flavors);
+        }
+
+        function getMinDisplayPrice(item) {
+            if (item.variants && item.variants.length > 0) {
+                return Math.min(...item.variants.map(v => v.price));
+            }
+            return item.price || 0;
+        }
+
+        let toastTimer = null;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-message');
+            const icon = document.getElementById('toast-icon');
+            msg.textContent = message;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+        }
+
+        // Status Buka/Tutup Real-Time (WIB / Asia/Jakarta)
+        function isStoreOpen() {
+            if (state.simulationMode === 'open') return true;
+            if (state.simulationMode === 'closed') return false;
+
+            try {
+                const nowWib = new Date().toLocaleTimeString('en-GB', {
+                    timeZone: 'Asia/Jakarta',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                });
+                const [curH, curM] = nowWib.split(':').map(Number);
+                const [openH, openM] = state.openTime.split(':').map(Number);
+                const [closeH, closeM] = state.closeTime.split(':').map(Number);
+
+                const curMin = curH * 60 + curM;
+                const openMin = openH * 60 + openM;
+                const closeMin = closeH * 60 + closeM;
+
+                if (closeMin >= openMin) {
+                    return curMin >= openMin && curMin < closeMin;
+                }
+                return curMin >= openMin || curMin < closeMin;
+            } catch (err) {
+                return true;
+            }
+        }
+
+        function updateStoreStatusUI() {
+            const open = isStoreOpen();
+            const badge = document.getElementById('store-status-badge');
+            const badgeText = document.getElementById('store-status-text');
+            const closedBanner = document.getElementById('closed-banner');
+            const cartClosedWarning = document.getElementById('cart-closed-warning');
+            const waBtnText = document.getElementById('whatsapp-btn-text');
+            const simBtnLabel = document.getElementById('sim-btn-label');
+
+            const hoursLabel = `${state.openTime} - ${state.closeTime} WIB`;
+            document.getElementById('header-hours-label').textContent = hoursLabel;
+            document.getElementById('banner-hours-text').textContent = hoursLabel;
+
+            if (open) {
+                badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 text-xs font-extrabold text-white shadow-sm ring-2 ring-white/30';
+                badgeText.textContent = 'BUKA';
+                closedBanner.classList.add('hidden');
+                cartClosedWarning.classList.add('hidden');
+                waBtnText.textContent = 'Kirim Pesanan ke WhatsApp';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1 text-xs font-extrabold text-cream-50 shadow-sm ring-2 ring-white/30';
+                badgeText.textContent = 'TUTUP';
+                closedBanner.classList.remove('hidden');
+                cartClosedWarning.classList.remove('hidden');
+                waBtnText.textContent = 'Kirim Pre-Order ke WhatsApp';
+            }
+
+            const modeText = { auto: 'Auto', open: 'Paksa Buka', closed: 'Paksa Tutup' }[state.simulationMode];
+            simBtnLabel.textContent = `Tes Status: ${modeText}`;
+
+            ['auto', 'open', 'closed'].forEach(m => {
+                const btn = document.getElementById(`sim-${m}`);
+                if (!btn) return;
+                btn.className = state.simulationMode === m
+                    ? 'rounded-xl border border-crimson-600 bg-crimson-50 py-2 font-extrabold text-crimson-700'
+                    : 'rounded-xl border border-slate-200 bg-white py-2 font-bold text-slate-600';
+            });
+        }
+
+        // ===========================
+        // RENDER KATEGORI & MENU
+        // ===========================
+        function renderCategories() {
+            const bar = document.getElementById('category-bar');
+            bar.innerHTML = CATEGORIES.map(cat => {
+                const active = state.selectedCategory === cat;
+                const cls = active
+                    ? 'bg-crimson-600 text-white border-crimson-600 shadow-xs'
+                    : 'bg-white text-slate-700 border-cream-200 hover:border-crimson-600';
+                return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${cls}">${cat}</button>`;
+            }).join('');
+        }
+
+        function getFilteredMenu() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return MENU_ITEMS.filter(item => {
+                const matchCat = state.selectedCategory === 'Semua' || item.category === state.selectedCategory;
+                const matchQuery = !q
+                    || item.name.toLowerCase().includes(q)
+                    || item.category.toLowerCase().includes(q)
+                    || item.desc.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+        }
+
+        function getItemCartQty(itemId) {
+            return state.cart
+                .filter(entry => entry.item.id === itemId)
+                .reduce((sum, entry) => sum + entry.qty, 0);
+        }
+
+        function renderMenu() {
+            const list = document.getElementById('menu-list');
+            const emptyState = document.getElementById('empty-state');
+            const items = getFilteredMenu();
+
+            document.getElementById('menu-count-label').textContent = `Menampilkan ${items.length} menu`;
+
+            if (items.length === 0) {
+                list.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            list.innerHTML = items.map(item => {
+                const qty = getItemCartQty(item.id);
+                const minPrice = getMinDisplayPrice(item);
+                const hasOpt = hasOptions(item);
+                const priceText = item.variants ? `Mulai ${formatRupiah(minPrice)}` : formatRupiah(minPrice);
+
+                const tagsHtml = [
+                    item.variants ? `<span class="rounded bg-crimson-50 text-crimson-700 px-1.5 py-0.5 text-[10px] font-bold">Varian</span>` : '',
+                    item.allowTopping ? `<span class="rounded bg-amber-50 text-amber-800 px-1.5 py-0.5 text-[10px] font-bold">+Topping 2K/3K</span>` : '',
+                    item.flavors ? `<span class="rounded bg-slate-100 text-slate-700 px-1.5 py-0.5 text-[10px] font-bold">Balado/Saos</span>` : ''
+                ].filter(Boolean).join('');
+
+                let actionBtn = '';
+                if (hasOpt) {
+                    actionBtn = `
+                        <button type="button" onclick="openOptionModal('${item.id}')" class="inline-flex items-center gap-1 rounded-xl bg-crimson-600 hover:bg-crimson-700 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs active:scale-95 transition">
+                            <i class="fa-solid fa-plus text-[10px]"></i> Tambah${qty > 0 ? ` (${qty})` : ''}
+                        </button>
+                    `;
+                } else if (qty === 0) {
+                    actionBtn = `
+                        <button type="button" onclick="addSimpleItem('${item.id}')" class="inline-flex items-center gap-1 rounded-xl bg-crimson-600 hover:bg-crimson-700 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xs active:scale-95 transition">
+                            <i class="fa-solid fa-plus text-[10px]"></i> Tambah
+                        </button>
+                    `;
+                } else {
+                    actionBtn = `
+                        <div class="inline-flex items-center rounded-xl border border-crimson-200 bg-crimson-50 p-0.5">
+                            <button type="button" onclick="changeSimpleQty('${item.id}', -1)" class="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-crimson-700 active:scale-90">
+                                <i class="fa-solid fa-minus text-[10px]"></i>
+                            </button>
+                            <span class="w-7 text-center text-xs font-black text-crimson-700">${qty}</span>
+                            <button type="button" onclick="changeSimpleQty('${item.id}', 1)" class="flex h-7 w-7 items-center justify-center rounded-lg bg-crimson-600 text-white active:scale-90">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <article class="flex gap-3 rounded-2xl bg-white p-3 border border-cream-200 shadow-2xs hover:border-crimson-300 transition">
+                        <div class="flex h-22 w-22 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${item.bg} text-3xl select-none">
+                            ${item.emoji}
+                        </div>
+                        <div class="flex flex-1 flex-col justify-between min-w-0">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${item.name}</h3>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${item.desc}</p>
+                                ${tagsHtml ? `<div class="mt-1.5 flex flex-wrap gap-1">${tagsHtml}</div>` : ''}
+                            </div>
+                            <div class="mt-2 flex items-center justify-between gap-2">
+                                <span class="text-sm font-black text-crimson-700">${priceText}</span>
+                                ${actionBtn}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ===========================
+        // FILTER & PENCARIAN
+        // ===========================
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            renderCategories();
+            renderMenu();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            state.searchQuery = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderMenu();
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'Semua';
+            clearSearch();
+            renderCategories();
+        }
+
+        // ===========================
+        // MODAL OPSI (VARIAN/TOPPING/RASA)
+        // ===========================
+        function openOptionModal(itemId) {
+            const item = MENU_ITEMS.find(m => m.id === itemId);
+            if (!item) return;
+
+            optionDraft = {
+                item,
+                variantIndex: 0,
+                toppingId: 'none',
+                flavor: item.flavors ? item.flavors[0] : null,
+                qty: 1
+            };
+
+            document.getElementById('opt-emoji').textContent = item.emoji;
+            document.getElementById('opt-category').textContent = item.category;
+            document.getElementById('opt-title').textContent = item.name;
+            document.getElementById('opt-desc').textContent = item.desc;
+
+            renderOptionBody();
+            document.getElementById('option-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOptionModal() {
+            document.getElementById('option-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function renderOptionBody() {
+            const { item, variantIndex, toppingId, flavor } = optionDraft;
+            const body = document.getElementById('opt-body');
+            let html = '';
+
+            if (item.variants && item.variants.length > 0) {
+                html += `
+                    <div>
+                        <p class="font-extrabold text-slate-900 mb-2">Pilih Varian / Porsi</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${item.variants.map((v, idx) => {
+                                const active = idx === variantIndex;
+                                return `
+                                    <button type="button" onclick="selectOptionVariant(${idx})" class="rounded-xl border-2 p-2.5 text-left transition ${active ? 'border-crimson-600 bg-crimson-50 text-crimson-700' : 'border-slate-200 bg-white text-slate-700'}">
+                                        <div class="font-extrabold">${v.label}</div>
+                                        <div class="text-[11px] font-bold">${formatRupiah(v.price)}</div>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (item.allowTopping) {
+                html += `
+                    <div>
+                        <p class="font-extrabold text-slate-900 mb-2">Tambah Topping (Opsional)</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            ${TOPPING_OPTIONS.map(t => {
+                                const active = t.id === toppingId;
+                                return `
+                                    <button type="button" onclick="selectOptionTopping('${t.id}')" class="rounded-xl border-2 p-2 text-center transition ${active ? 'border-crimson-600 bg-crimson-50 text-crimson-700' : 'border-slate-200 bg-white text-slate-700'}">
+                                        <div class="font-bold text-[11px]">${t.label}</div>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (item.flavors && item.flavors.length > 0) {
+                html += `
+                    <div>
+                        <p class="font-extrabold text-slate-900 mb-2">Pilihan Bumbu / Rasa</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${item.flavors.map(f => {
+                                const active = f === flavor;
+                                return `
+                                    <button type="button" onclick="selectOptionFlavor('${f}')" class="rounded-xl border-2 py-2.5 font-extrabold transition ${active ? 'border-crimson-600 bg-crimson-50 text-crimson-700' : 'border-slate-200 bg-white text-slate-700'}">
+                                        ${f}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            body.innerHTML = html;
+            updateOptionPrice();
+        }
+
+        function selectOptionVariant(idx) {
+            optionDraft.variantIndex = idx;
+            renderOptionBody();
+        }
+
+        function selectOptionTopping(id) {
+            optionDraft.toppingId = id;
+            renderOptionBody();
+        }
+
+        function selectOptionFlavor(f) {
+            optionDraft.flavor = f;
+            renderOptionBody();
+        }
+
+        function changeOptionQty(delta) {
+            optionDraft.qty = Math.max(1, optionDraft.qty + delta);
+            updateOptionPrice();
+        }
+
+        function getOptionUnitPrice() {
+            const { item, variantIndex, toppingId } = optionDraft;
+            const base = item.variants ? item.variants[variantIndex].price : item.price;
+            const top = item.allowTopping ? (TOPPING_OPTIONS.find(t => t.id === toppingId)?.price || 0) : 0;
+            return base + top;
+        }
+
+        function updateOptionPrice() {
+            document.getElementById('opt-qty').textContent = optionDraft.qty;
+            document.getElementById('opt-total-price').textContent = formatRupiah(getOptionUnitPrice() * optionDraft.qty);
+        }
+
+        function confirmOptionAdd() {
+            const { item, variantIndex, toppingId, flavor, qty } = optionDraft;
+            const variantLabel = item.variants ? item.variants[variantIndex].label : '';
+            const toppingObj = item.allowTopping ? TOPPING_OPTIONS.find(t => t.id === toppingId) : null;
+            const toppingLabel = toppingObj && toppingObj.price > 0 ? toppingObj.label : '';
+            const flavorLabel = flavor || '';
+            const unitPrice = getOptionUnitPrice();
+
+            const key = `${item.id}|${variantLabel}|${toppingLabel}|${flavorLabel}`;
+            const existing = state.cart.find(c => c.key === key);
+
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                state.cart.push({
+                    key,
+                    item,
+                    variantLabel,
+                    toppingLabel,
+                    flavorLabel,
+                    unitPrice,
+                    qty
+                });
+            }
+
+            closeOptionModal();
+            renderMenu();
+            updateCartUI();
+            showToast(`${item.name} ditambahkan`);
+        }
+
+        // ===========================
+        // KERANJANG ITEM SEDERHANA
+        // ===========================
+        function addSimpleItem(itemId) {
+            const item = MENU_ITEMS.find(m => m.id === itemId);
+            if (!item) return;
+            const key = `${item.id}|||`;
+            const existing = state.cart.find(c => c.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({
+                    key,
+                    item,
+                    variantLabel: '',
+                    toppingLabel: '',
+                    flavorLabel: '',
+                    unitPrice: item.price,
+                    qty: 1
+                });
+            }
+            renderMenu();
+            updateCartUI();
+        }
+
+        function changeSimpleQty(itemId, delta) {
+            const key = `${itemId}|||`;
+            const idx = state.cart.findIndex(c => c.key === key);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            renderMenu();
+            updateCartUI();
+        }
+
+        function changeCartEntryQty(key, delta) {
+            const idx = state.cart.findIndex(c => c.key === key);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            renderMenu();
+            updateCartUI();
+            renderCartItems();
+        }
+
+        function clearCart() {
+            state.cart = [];
+            renderMenu();
+            updateCartUI();
+            closeCartModal();
+            showToast('Keranjang dikosongkan');
+        }
+
+        function getCartSummary() {
+            const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+            const subtotal = state.cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+            const deliveryFee = (totalQty > 0 && state.serviceType === 'delivery') ? DELIVERY_FEE : 0;
+            const grandTotal = subtotal + deliveryFee;
+            return { totalQty, subtotal, deliveryFee, grandTotal };
+        }
+
+        function updateCartUI() {
+            const { totalQty, subtotal, deliveryFee, grandTotal } = getCartSummary();
+            const bar = document.getElementById('floating-cart-bar');
+            if (totalQty > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('cart-bar-count').textContent = totalQty;
+                document.getElementById('cart-bar-total').textContent = formatRupiah(grandTotal);
+            } else {
+                bar.classList.add('hidden');
+            }
+
+            document.getElementById('summary-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('summary-delivery').textContent = formatRupiah(deliveryFee);
+            document.getElementById('summary-total').textContent = formatRupiah(grandTotal);
+            document.getElementById('summary-delivery-row').classList.toggle('hidden', state.serviceType === 'pickup');
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            if (state.cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-slate-400 py-4">Keranjang masih kosong.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.cart.map(entry => {
+                const detail = [entry.variantLabel, entry.toppingLabel, entry.flavorLabel].filter(Boolean).join(' • ');
+                return `
+                    <div class="flex items-center justify-between gap-2.5 rounded-xl border border-cream-200 bg-cream-50 p-2.5">
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-slate-900 truncate">${entry.item.name}</p>
+                            ${detail ? `<p class="text-[10px] text-crimson-700 font-semibold truncate">${detail}</p>` : ''}
+                            <p class="text-[11px] font-bold text-slate-700">${formatRupiah(entry.unitPrice * entry.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="changeCartEntryQty('${entry.key.replace(/'/g, "\\'")}', -1)" class="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-700">
+                                <i class="fa-solid fa-minus text-[10px]"></i>
+                            </button>
+                            <span class="w-6 text-center font-black">${entry.qty}</span>
+                            <button type="button" onclick="changeCartEntryQty('${entry.key.replace(/'/g, "\\'")}', 1)" class="flex h-7 w-7 items-center justify-center rounded-lg bg-crimson-600 text-white">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setServiceType(type) {
+            state.serviceType = type;
+            const delBtn = document.getElementById('service-delivery');
+            const pickBtn = document.getElementById('service-pickup');
+            const addrLabel = document.getElementById('address-label');
+            const addrInput = document.getElementById('customer-address');
+
+            if (type === 'delivery') {
+                delBtn.className = 'flex items-center justify-center gap-2 rounded-xl border-2 border-crimson-600 bg-crimson-50 px-3 py-2.5 font-bold text-crimson-700 transition';
+                pickBtn.className = 'flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-bold text-slate-600 transition';
+                addrLabel.innerHTML = 'Alamat Antar / Patokan <span class="text-crimson-600">*</span>';
+                addrInput.placeholder = 'Contoh: Jl. Melati No. 8, depan warung';
+            } else {
+                pickBtn.className = 'flex items-center justify-center gap-2 rounded-xl border-2 border-crimson-600 bg-crimson-50 px-3 py-2.5 font-bold text-crimson-700 transition';
+                delBtn.className = 'flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 font-bold text-slate-600 transition';
+                addrLabel.innerHTML = 'Jam Ambil / Catatan Lokasi <span class="text-crimson-600">*</span>';
+                addrInput.placeholder = 'Contoh: Ambil jam 13.00 WIB';
+            }
+            updateCartUI();
+        }
+
+        function setPaymentMethod(method) {
+            state.paymentMethod = method;
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                const active = btn.dataset.pay === method;
+                btn.className = active
+                    ? 'pay-btn rounded-xl border-2 border-crimson-600 bg-crimson-50 py-2 font-extrabold text-crimson-700 transition'
+                    : 'pay-btn rounded-xl border-2 border-slate-200 bg-white py-2 font-bold text-slate-600 transition';
+            });
+        }
+
+        // ===========================
+        // STRUK & WHATSAPP
+        // ===========================
+        function buildReceiptText() {
+            const { subtotal, deliveryFee, grandTotal } = getCartSummary();
+            const name = document.getElementById('customer-name').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const note = document.getElementById('customer-note').value.trim();
+            const statusTitle = isStoreOpen() ? 'PESANAN BARU' : 'PRE-ORDER (TOKO TUTUP)';
+            const serviceLabel = state.serviceType === 'delivery' ? 'Antar (Delivery)' : 'Ambil di Tempat';
+
+            let lines = [
+                `*${statusTitle} - J'ESHA F&D*`,
+                '------------------------------',
+                `Nama: ${name}`,
+                `Layanan: ${serviceLabel}`,
+                `${state.serviceType === 'delivery' ? 'Alamat' : 'Jam Ambil'}: ${address}`,
+                `Bayar: ${state.paymentMethod}`
+            ];
+            if (note) lines.push(`Catatan: ${note}`);
+            lines.push('------------------------------', '*Rincian Menu:*');
+
+            state.cart.forEach(entry => {
+                const opts = [entry.variantLabel, entry.toppingLabel, entry.flavorLabel].filter(Boolean).join(', ');
+                const optSuffix = opts ? ` [${opts}]` : '';
+                lines.push(`• ${entry.item.name}${optSuffix} (${entry.qty}x) = ${formatRupiah(entry.unitPrice * entry.qty)}`);
+            });
+
+            lines.push('------------------------------');
+            lines.push(`Subtotal: ${formatRupiah(subtotal)}`);
+            if (state.serviceType === 'delivery') lines.push(`Ongkir: ${formatRupiah(deliveryFee)}`);
+            lines.push(`*TOTAL: ${formatRupiah(grandTotal)}*`);
+            lines.push('------------------------------');
+            lines.push('Terima kasih sudah order di J\'ESHA F&D!');
+
+            return lines.join('\n');
+        }
+
+        function validateCheckout() {
+            if (state.cart.length === 0) {
+                showToast('Keranjang masih kosong!', 'error');
+                return false;
+            }
+            const name = document.getElementById('customer-name').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            if (!name) {
+                showToast('Isi nama pemesan dulu ya.', 'error');
+                document.getElementById('customer-name').focus();
+                return false;
+            }
+            if (!address) {
+                showToast('Isi alamat / jam ambil dulu ya.', 'error');
+                document.getElementById('customer-address').focus();
+                return false;
+            }
+            return true;
+        }
+
+        function sendOrderToWhatsApp() {
+            if (!validateCheckout()) return;
+            const receipt = buildReceiptText();
+            const cleanTarget = (state.waTarget || '6285139549086').replace(/[^0-9]/g, '');
+            const base = 'https://wa.me/';
+            const waUrl = `${base}${cleanTarget}?text=${encodeURIComponent(receipt)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyReceipt() {
+            if (!validateCheckout()) return;
+            const receipt = buildReceiptText();
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = receipt;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'absolute';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('Struk berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin struk.', 'error');
+            }
+        }
+
+        // ===========================
+        // MODAL & PENGATURAN
+        // ===========================
+        function openCartModal() {
+            renderCartItems();
+            updateCartUI();
+            updateStoreStatusUI();
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function openSettingsModal() {
+            document.getElementById('setting-wa').value = state.waTarget;
+            document.getElementById('setting-open').value = state.openTime;
+            document.getElementById('setting-close').value = state.closeTime;
+            updateStoreStatusUI();
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function handleBackdropClick(event, modalId) {
+            if (event.target.id === modalId) {
+                if (modalId === 'option-modal') closeOptionModal();
+                if (modalId === 'cart-modal') closeCartModal();
+                if (modalId === 'settings-modal') closeSettingsModal();
+            }
+        }
+
+        function setSimulationMode(mode) {
+            state.simulationMode = mode;
+            updateStoreStatusUI();
+        }
+
+        function cycleSimulationMode() {
+            const order = ['auto', 'open', 'closed'];
+            state.simulationMode = order[(order.indexOf(state.simulationMode) + 1) % order.length];
+            updateStoreStatusUI();
+            showToast(`Mode status: ${state.simulationMode.toUpperCase()}`);
+        }
+
+        function saveSettings() {
+            const wa = document.getElementById('setting-wa').value.replace(/[^0-9]/g, '');
+            if (wa.length < 8) {
+                showToast('Nomor WA tujuan tidak valid.', 'error');
+                return;
+            }
+            state.waTarget = wa;
+            state.openTime = document.getElementById('setting-open').value || '09:00';
+            state.closeTime = document.getElementById('setting-close').value || '20:00';
+            updateStoreStatusUI();
+            closeSettingsModal();
+            showToast('Pengaturan tersimpan!');
+        }
+
+        // ===========================
+        // INISIALISASI
+        // ===========================
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', !state.searchQuery);
+            renderMenu();
+        });
+
+        window.onload = function () {
+            renderCategories();
+            renderMenu();
+            updateStoreStatusUI();
+            updateCartUI();
+            setInterval(updateStoreStatusUI, 30000);
+        };
+    </script>
+</body>
+</html>
